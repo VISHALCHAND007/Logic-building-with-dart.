@@ -51,6 +51,8 @@ Requirements:
 - Return the modified array.
 
   */
+
+  print(moveZeroesToEnd(mList: [0,1, 2, 3]));
 }
 
 int findMinSubArrLenght({required List<int> mList, required int k}) {
@@ -80,4 +82,31 @@ int findMinSubArrLenght({required List<int> mList, required int k}) {
   }
 
   return minLenght == maxInt64 ? 0 : minLenght;
+}
+
+List<int> moveZeroesToEnd({required List<int> mList}) {
+  if (mList.isEmpty || mList.length == 1) return mList;
+
+  int l = 0, r = 1;
+
+  while (l < mList.length - 1) {
+    if (mList[l] != 0) {
+      l++;
+      if (r < mList.length - 1) r++;
+    } else if (mList[l] == 0) {
+      if (mList[r] != 0) {
+        //swap
+        mList[l] = mList[r];
+        mList[r] = 0;
+      } else {
+        //move the r to next index
+        if (r < mList.length - 1)
+          r++;
+        else
+          break;
+      }
+    }
+  }
+
+  return mList;
 }
